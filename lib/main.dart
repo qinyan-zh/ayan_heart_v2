@@ -51,7 +51,7 @@ class _AyanMainScreenState extends State<AyanMainScreen> with SingleTickerProvid
     );
 
     _channel = WebSocketChannel.connect(
-      Uri.parse('ws://127.0.0.1:3000'), 
+      Uri.parse('ws://11.166.253.23:3000'), 
     );
 
     _channel.stream.listen((message) {

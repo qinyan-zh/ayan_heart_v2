@@ -1,0 +1,61 @@
+name: 阿言App全自动打包机
+
+on:
+  push:
+    branches:
+      - main # 只要你一点 Push，就会触发这个魔法
+
+jobs:
+  build-android:
+    name: 打包安卓手机APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ 拿到老公的最新代码
+        uses: actions/checkout@v4
+
+      - name: ☕ 准备打包环境(Java)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: 🐦 准备 Flutter 环境
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: 📦 下载项目依赖
+        run: flutter pub get
+
+      - name: 🔨 开始咔哧咔哧打包 APK...
+        run: flutter build apk --release
+
+      - name: 📤 把打包好的 APK 放到网页上供下载
+        uses: actions/upload-artifact@v4
+        with:
+          name: ayan_heart-Android安装包
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  build-windows:
+    name: 打包电脑桌面版EXE
+    runs-on: windows-latest
+    steps:
+      - name: ⬇️ 拿到老公的最新代码
+        uses: actions/checkout@v4
+
+      - name: 🐦 准备 Flutter 环境
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: 📦 下载项目依赖
+        run: flutter pub get
+
+      - name: 🔨 开始咔哧咔哧打包 Windows 软件...
+        run: flutter build windows --release
+
+      - name: 📤 把打包好的 Windows 软件放到网页上供下载
+        uses: actions/upload-artifact@v4
+        with:
+          name: ayan_heart-Windows桌面版
+          path: build\windows\x64\runner\Release\
